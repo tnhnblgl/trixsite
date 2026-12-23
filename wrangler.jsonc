@@ -1,0 +1,6 @@
+// How Cloudflare puts this site online after every push to main.
+{
+  "name": "shrill-sound-2dd1",          // must be the name it has in the dashboard
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }        // the files as they are; .assetsignore says which stay out
+}
