@@ -1,75 +1,190 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trix · Clip it after it happens</title>
-  <meta name="description" content="Trix keeps the last 15 seconds of your screen and saves them as a clip when you press a key. Free and open source, for Windows.">
-  <meta name="theme-color" content="#05070c">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Trix · Clip it after it happens">
-  <meta property="og:description" content="Trix keeps the last 15 seconds of your screen and saves them as a clip when you press a key. Free and open source, for Windows.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trix · Clip it after it happens</title>
+<meta name="description" content="Trix keeps the last 15 seconds of your game in memory. One key turns them into a clip. Free and open source, for Windows PCs that cannot spare the frames.">
+<meta name="theme-color" content="#05060a">
+<link rel="canonical" href="https://trix.tnhnblgl.tr/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trix.tnhnblgl.tr/">
+<meta property="og:title" content="Trix · Clip it after it happens">
+<meta property="og:description" content="Something just happened in your game? One key, and you have the last 15 seconds. Free, 6.5 MB, no account.">
+<meta property="og:image" content="https://trix.tnhnblgl.tr/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A ship made of the three slices of the Trix logo flies through a canyon of light while something golden hits the ground in front of it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?2">
+<link rel="stylesheet" href="style.css?2">
+<script>document.documentElement.classList.add('js')</script>
+<script defer src="js/gl.js"></script>
+<script defer src="js/land.js"></script>
+<script defer src="js/logo.js"></script>
+<script defer src="js/stage.js"></script>
+<script defer src="js/flight.js"></script>
+<script defer src="js/world.js"></script>
+<script defer src="js/memory.js"></script>
+<script defer src="js/panes.js"></script>
+<script defer src="js/recorder.js"></script>
+<script defer src="js/show.js"></script>
+<script defer src="js/page.js"></script>
 </head>
 <body>
-  <div class="backdrop" aria-hidden="true"></div>
+<a class="skip" href="#download">Skip to the download</a>
+<canvas id="show" aria-hidden="true"></canvas>
 
-  <main>
-    <header class="hero">
-      <div class="brand">
-        <svg viewBox="264 252 562 494" aria-hidden="true">
-          <path fill="currentColor" d="M397.5 343.5L397.5 297.2A40.7 40.7 0 0 1 458.4 261.9L798.4 456.2A45 45 0 0 1 799.9 533.4L476.1 735A36.4 36.4 0 0 1 420.5 704.1L420.5 699.9L738.9 495.3L482.3 343.5z"/>
-          <path fill="#095ded" d="M495 404.5L585.4 404.5L738.9 495.3L495 652.1z"/>
-          <path fill="#0ae7fb" d="M269 343.5L482.3 343.5L585.4 404.5L495 404.5L495 652.1L420.5 699.9L420.5 404.5L328 404.5z"/>
-        </svg>
-        <span>TRIX</span>
+<header>
+  <a class="mark" href="#top" aria-label="Trix, to the top">
+    <svg viewBox="0 0 96 96" aria-hidden="true"><path fill="#095DED" d="M12 18.39A7.96 7.96 0 0 1 23.76 11.4L34.7 17.35A2.5 2.5 0 0 1 36 19.55L36 76.45A2.5 2.5 0 0 1 34.7 78.65L23.76 84.6A7.96 7.96 0 0 1 12 77.61z"/><path fill="#3D8BFF" d="M42 25.54A2.5 2.5 0 0 1 45.7 23.34L58.7 30.42A2.5 2.5 0 0 1 60 32.61L60 63.39A2.5 2.5 0 0 1 58.7 65.58L45.7 72.66A2.5 2.5 0 0 1 42 70.46z"/><path fill="#0AE7FB" d="M66 38.52A2.5 2.5 0 0 1 69.66 36.31L83.54 43.57A5 5 0 0 1 83.54 52.43L69.66 59.69A2.5 2.5 0 0 1 66 57.48z"/></svg>
+    Trix
+  </a>
+  <nav>
+    <a href="https://github.com/tnhnblgl/trix">GitHub</a>
+    <a class="quick" data-download href="https://github.com/tnhnblgl/trix/releases/latest">Download</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="say">
+      <h1 id="title"><span>Clip it</span> <span>after it</span> <span>happens.</span></h1>
+      <p class="lede">Trix keeps the last 15 seconds of your game in memory. When something happens, you press one key, and the clip is yours.</p>
+      <div class="do">
+        <a class="get" data-download href="https://github.com/tnhnblgl/trix/releases/latest">Download for Windows</a>
+        <p class="fine">Free · 6.5 MB · no account</p>
       </div>
+    </div>
+    <div class="press live-only">
+      <p id="word" aria-live="polite">This page keeps your last 15 seconds, too.<br>Press the keys, or just click them.</p>
+      <button class="keys" id="key" type="button" aria-label="Keep the last 15 seconds"><kbd>Alt</kbd><kbd>F10</kbd></button>
+      <p class="hint"><span class="mouse">Move to steer. Click, and something falls from the sky.</span><span class="touch">Drag to steer. Tap, and something falls from the sky.</span></p>
+    </div>
+    <div class="ruler live-only" id="ruler" aria-hidden="true"><span>15 seconds ago</span><span>now</span></div>
+    <a class="down" href="#how">How it works <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></a>
+  </section>
 
-      <h1>Clip it <em>after</em> it happens.</h1>
+  <section class="story" id="how">
+    <div class="pin">
+      <article>
+        <h2><span class="flown">You are still in there.</span><span class="read">It is all still there.</span></h2>
+        <p class="flown">These are the last 15 seconds of your flight, one slice behind the other. The page has been keeping them for you all the time, and you noticed nothing.</p>
+        <p class="read">While you play, Trix keeps the last 15 seconds, one slice behind the other. It does that all the time, and you notice nothing.</p>
+      </article>
+      <article>
+        <h2>It never stops, and never grows.</h2>
+        <p><span class="flown">Trix keeps your game the same way.</span> The slices go round in a ring in memory, about 21.5 MB of it, and every new one takes the place of the oldest. Your disk is left alone.</p>
+      </article>
+      <article>
+        <h2>One key cuts it open.</h2>
+        <p>Alt + F10 takes what is in the ring and writes it down as a video. You stay in your game, you hear two notes, and that was all.</p>
+      </article>
+      <article>
+        <h2>And there it is.</h2>
+        <p>At the top of Trix, sorted by day, with everything else you kept. Point at a clip and it plays.</p>
+      </article>
+      <figure class="window">
+        <img src="img/clips.webp" width="1770" height="1140" alt="The window of Trix: the newest clip large at the top, the others below it, day by day." decoding="async">
+        <canvas id="yours" aria-hidden="true"></canvas>
+      </figure>
+    </div>
+  </section>
 
-      <p class="lede">
-        Trix keeps the last 15 seconds of your screen.
-        <span class="nowrap">Press <kbd>Alt</kbd>&thinsp;+&thinsp;<kbd>F10</kbd></span> and they're a clip. Your GPU does the recording, so your game keeps its frames.
-      </p>
-
-      <div class="actions">
-        <a class="btn btn-primary" id="download" href="https://github.com/tnhnblgl/trix/releases/latest">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11.5M6.5 10l5.5 5.5 5.5-5.5M4.5 20h15"/></svg>
-          <span><b>Download</b><small id="download-meta">Windows · latest release</small></span>
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/tnhnblgl/trix">
-          <svg viewBox="0 0 16 16" aria-hidden="true" class="filled"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-          <span><b>View on GitHub</b><small>Source, issues and releases</small></span>
-        </a>
+  <section class="cost" id="cost">
+    <div class="solid">
+      <h2 data-cut>16.7 milliseconds.</h2>
+      <p class="big">That is how long one picture lasts at 60 fps. The bright part of it goes to Trix. The rest belongs to your game.</p>
+    </div>
+    <div class="meters">
+      <div class="meter" style="--part:11.98%">
+        <p class="who">GeForce RTX 5060 Laptop</p>
+        <div class="bar"><i></i></div>
+        <p class="much"><b>2 ms</b> at most, in 99 of 100 pictures</p>
       </div>
-
-      <p class="fine">Windows 10 &amp; 11 <i>·</i> 64-bit <i>·</i> Free and open source</p>
-    </header>
-
-    <section class="stage" aria-label="The Trix app">
-      <div class="scene">
-        <div class="glow" aria-hidden="true"></div>
-        <div class="slab">
-          <div class="face front">
-            <img src="app.webp" width="1472" height="947" fetchpriority="high"
-                 alt="The Trix app's Clips page: a grid of recorded game clips with their length, size and frame rate.">
-            <div class="glare" aria-hidden="true"></div>
-          </div>
-          <div class="face back" aria-hidden="true"></div>
-          <div class="side top" aria-hidden="true"></div>
-          <div class="side bottom" aria-hidden="true"></div>
-          <div class="side left" aria-hidden="true"></div>
-          <div class="side right" aria-hidden="true"></div>
-          <div class="reflection" aria-hidden="true"><img src="app.webp" width="1472" height="947" alt=""></div>
-        </div>
+      <div class="meter" style="--part:23.95%">
+        <p class="who">Intel UHD, built into the processor</p>
+        <div class="bar"><i></i></div>
+        <p class="much"><b>4 ms</b> at most, in 99 of 100 pictures</p>
       </div>
-    </section>
-  </main>
+    </div>
+    <div class="solid">
+      <p class="note">And if both want the graphics card at the same moment, your game goes first. Trix would rather lose a picture than cost you one.</p>
+      <dl class="facts">
+        <div><dt>pictures lost, of 10,056</dt><dd>0</dd></div>
+        <div><dt>the whole program, nothing to install</dt><dd>14.3 <small>MB</small></dd></div>
+        <div><dt>of memory while it records, 174 on Intel graphics</dt><dd>89 <small>MB</small></dd></div>
+        <div><dt>accounts, ads and trackers</dt><dd>0</dd></div>
+      </dl>
+      <p class="source">Measured on 23 December 2026 with Trix 2.0 at 1920×1200 and 60 fps. <a href="https://github.com/tnhnblgl/trix#measured-performance">How, and with what</a></p>
+    </div>
+  </section>
 
-  <footer class="foot">
-    Trix is MIT licensed <i>·</i> <a href="https://github.com/tnhnblgl/trix">github.com/tnhnblgl/trix</a>
-  </footer>
+  <section class="solid rest" id="features">
+    <h2 data-cut>The rest, in&nbsp;one clip.</h2>
+    <div class="reel" id="reel">
+      <div class="screen">
+        <article class="scene" data-name="Trim" id="scene-0">
+          <div><h3>Keep the good part.</h3><p>Set where it begins and where it ends. The picture stays exactly as it was, and the new clip is there in less than a second.</p></div>
+          <img src="img/trim.webp" width="1770" height="1140" loading="lazy" decoding="async" alt="A clip on its page in Trix, with a mark where it begins and one where it ends.">
+        </article>
+        <article class="scene" data-name="Per game" id="scene-1">
+          <div><h3>Every game has its own.</h3><p>60 seconds for one, 120 fps for another. Trix notices which game you are in and changes over by itself.</p></div>
+          <img src="img/game.webp" width="1770" height="1140" loading="lazy" decoding="async" alt="The settings of one game in Trix.">
+        </article>
+        <article class="scene" data-name="Discord" id="scene-2">
+          <div><h3>Straight to Discord.</h3><p>One button sends a clip to your channel. If it is too large for the server, Trix makes a smaller copy, or you choose which part goes.</p></div>
+          <img src="img/share.webp" width="1770" height="1140" loading="lazy" decoding="async" alt="Trix offers two ways to send a clip that is too large for Discord.">
+        </article>
+        <article class="scene" data-name="Screenshots" id="scene-3">
+          <div><h3>One picture is enough?</h3><p>Alt + F8 takes a screenshot at full size. It is saved, and on your clipboard as well, ready to paste.</p></div>
+          <img src="img/shots.webp" width="1770" height="1140" loading="lazy" decoding="async" alt="The screenshots in Trix, sorted by day.">
+        </article>
+        <article class="scene" data-name="Sound" id="scene-4">
+          <div><h3>You, louder than the game.</h3><p>Your voice and your PC have a volume each. Turn one down to 0 and it is not recorded at all.</p></div>
+          <img src="img/sound.webp" width="1770" height="1140" loading="lazy" decoding="async" alt="The sound settings of Trix: the microphone and the PC, each with its volume.">
+        </article>
+      </div>
+      <div class="track live-tabs" id="track"></div>
+    </div>
+  </section>
+
+  <section class="end" id="download">
+    <div class="say">
+      <h2>Be ready for the next one.</h2>
+      <p class="lede">Trix 2.0 is free and open source. Unzip it, open it, and play. It is ready before your game is.</p>
+      <div class="do">
+        <a class="get" data-download href="https://github.com/tnhnblgl/trix/releases/latest">Download <span data-version>Trix 2.0</span></a>
+        <p class="fine">Windows 10 and 11, 64-bit · 6.5 MB</p>
+      </div>
+      <details>
+        <summary>Windows says it does not know Trix?</summary>
+        <p>That is because Trix is not signed: a certificate costs money every year, and Trix is free. Choose <b>More info</b>, then <b>Run anyway</b>. If you would rather check first, <a href="https://github.com/tnhnblgl/trix">every line of it is public</a>, and the checksums are next to the download.</p>
+      </details>
+    </div>
+    <footer>
+      <p>Trix is open source under the <a href="https://github.com/tnhnblgl/trix/blob/master/LICENSE">MIT licence</a>.</p>
+      <p>This page has no cookies and no trackers. <span class="flown">Your flight never left your browser.</span></p>
+    </footer>
+  </section>
+</main>
+
+<dialog id="clip" aria-labelledby="clip-title">
+  <div class="card">
+    <video id="film" playsinline loop muted controls></video>
+    <div class="about">
+      <h2 id="clip-title">That was you.</h2>
+      <p id="clip-facts" class="fine"></p>
+      <div id="clip-how">
+      <p>A real video, made right here. While you were flying, <span id="clip-who">your graphics card</span> packed every picture, and the last <span id="clip-long">15 seconds</span> waited in memory for this key. Nothing was uploaded.</p>
+      <p>Trix does the same with your games.</p>
+      </div>
+      <div class="do">
+        <a class="get" id="clip-save" download href="#">Save the clip</a>
+        <button class="plain" id="clip-close" type="button">Fly on</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
