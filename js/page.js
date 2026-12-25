@@ -10,7 +10,8 @@
 
   /* ------------------------------------------------------- the newest Trix */
 
-  /* The button works without this: then it leads to the page of the release. */
+  /* Asks GitHub, so that nothing on this page has to change when a new Trix comes out. It
+     works without: then the button leads to the page of the release, and the size is rounded. */
   async function newest() {
     const kept = 'trix-newest';
     let r = null;
@@ -31,7 +32,7 @@
     if (!/^https:\/\/github\.com\/tnhnblgl\/trix\//.test(r.url)) return;
     all('[data-download]').forEach((a) => { a.href = r.url; });
     all('[data-version]').forEach((e) => { e.textContent = `Trix ${r.tag.replace(/^v/, '')}`; });
-    all('.do .fine:not(#clip-facts)').forEach((e) => { e.textContent = e.textContent.replace(/[\d.]+ MB/, `${(r.size / 1048576).toFixed(1)} MB`); });   // as Windows counts
+    all('[data-size]').forEach((e) => { e.textContent = (r.size / 1048576).toFixed(1); });   // as Windows counts
   }
   newest().catch(() => {});
 
