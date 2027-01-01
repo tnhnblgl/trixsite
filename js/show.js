@@ -1,5 +1,5 @@
 /* What moves behind the page: the flight at the top, the last 15 seconds of it while
-   you read how Trix works, and the flight again behind the two bars and at the end. It
+   you read how Trix works, and the flight again behind the bar and at the end. It
    draws only while one of these can be seen, and only as finely as the graphics card
    can do with ease. */
 (function (T) {
@@ -211,7 +211,7 @@
       words(flat);
     }
 
-    /* After the story the page is solid, but for two bars, and there the flight goes on. */
+    /* After the story the page is solid, but for one bar, and there the flight goes on. */
     const COVERED = 5;
     function pass(real) {
       step(real);
